@@ -10,10 +10,13 @@
 
 Bahasa Indonesia · [English](README.en.md)
 
-| Dokumenter | Komedi | Kota |
-|:---:|:---:|:---:|
-| <img src="docs/gambar/dokumenter.gif" width="220" alt="Cuplikan dokumenter: perempuan Jawa membawa kain batik di pelabuhan Paramaribo"> | <img src="docs/gambar/komedi.gif" width="220" alt="Cuplikan komedi: pria berkemeja wajik emas marah soal parkir, dengan subtitle kuning"> | <img src="docs/gambar/kota.gif" width="220" alt="Cuplikan kota: dua teman naik perahu, ke mal, dan makan nasi krawu di Gresik"> |
-| Satu pertanyaan sejarah, satu narator | Skit berdialog dengan tokoh tetap | Rasa sebuah tempat, satu kalimat, satu lagu |
+<img src="docs/gambar/dokumenter.gif" width="32%" alt="Cuplikan dokumenter: perempuan Jawa membawa kain batik di pelabuhan Paramaribo">
+<img src="docs/gambar/komedi.gif" width="32%" alt="Cuplikan komedi: pria berkemeja wajik emas marah soal parkir, dengan subtitle kuning">
+<img src="docs/gambar/kota.gif" width="32%" alt="Cuplikan kota: dua teman naik perahu, ke mal, dan makan nasi krawu di Gresik">
+
+**Dokumenter:** satu pertanyaan sejarah, satu narator<br>
+**Komedi:** skit berdialog dengan tokoh tetap<br>
+**Kota:** rasa sebuah tempat, satu kalimat, satu lagu
 
 </div>
 

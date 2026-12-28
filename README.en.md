@@ -10,10 +10,13 @@
 
 [Bahasa Indonesia](README.md) · English
 
-| Documentary | Comedy | City |
-|:---:|:---:|:---:|
-| <img src="docs/gambar/dokumenter.gif" width="220" alt="Documentary clip: a Javanese woman holding a batik bundle in the harbour of Paramaribo"> | <img src="docs/gambar/komedi.gif" width="220" alt="Comedy clip: a man in a gold diamond shirt complaining about parking, yellow subtitles"> | <img src="docs/gambar/kota.gif" width="220" alt="City clip: two friends on a boat, at a mall and eating nasi krawu in Gresik"> |
-| One history question, one narrator | A dialogue skit with recurring characters | The feel of a place, one sentence, one song |
+<img src="docs/gambar/dokumenter.gif" width="32%" alt="Documentary clip: a Javanese woman holding a batik bundle in the harbour of Paramaribo">
+<img src="docs/gambar/komedi.gif" width="32%" alt="Comedy clip: a man in a gold diamond shirt complaining about parking, yellow subtitles">
+<img src="docs/gambar/kota.gif" width="32%" alt="City clip: two friends on a boat, at a mall and eating nasi krawu in Gresik">
+
+**Documentary:** one history question, one narrator<br>
+**Comedy:** a dialogue skit with recurring characters<br>
+**City:** the feel of a place, one sentence, one song
 
 </div>
 

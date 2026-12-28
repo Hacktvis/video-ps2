@@ -1,0 +1,19 @@
+name: Usulan
+description: Fitur, mode, atau aturan gaya baru
+labels: [enhancement]
+body:
+  - type: textarea
+    id: kebutuhan
+    attributes:
+      label: Kebutuhannya
+      description: Apa yang ingin dibuat dan apa yang menghalangi sekarang?
+    validations: {required: true}
+  - type: textarea
+    id: usulan
+    attributes:
+      label: Usulannya
+  - type: textarea
+    id: bukti
+    attributes:
+      label: Contoh atau hasil uji
+      description: Untuk perubahan gaya, lampirkan gambar sebelum dan sesudah

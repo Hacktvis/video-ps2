@@ -1,0 +1,24 @@
+# karya dan hasil sementara
+/episode/
+/aset/
+hasil*.mp4
+pratinjau*
+*.skill
+contoh/**/gambar/
+contoh/**/klip/
+contoh/**/suara/
+contoh/**/unggah/
+contoh/**/periksa/
+
+# sistem dan Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# rahasia
+.env
+.env.*
+*.pem
+*.key
+.claude/settings.local.json

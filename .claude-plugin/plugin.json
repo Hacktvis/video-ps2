@@ -1,0 +1,10 @@
+{
+  "name": "video-ps2",
+  "version": "1.0.0",
+  "description": "Membuat video pendek 9:16 bergaya cutscene PlayStation 2: dokumenter, komedi, dan kota.",
+  "author": {"name": "Hacktvis", "url": "https://github.com/Hacktvis"},
+  "homepage": "https://github.com/Hacktvis/video-ps2",
+  "repository": "https://github.com/Hacktvis/video-ps2",
+  "license": "MIT",
+  "keywords": ["video", "ps2", "shorts", "reels", "tiktok", "figma", "google-flow", "indonesia"]
+}

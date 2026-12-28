@@ -1,0 +1,13 @@
+{
+  "name": "video-ps2",
+  "description": "Skill video pendek bergaya PlayStation 2",
+  "owner": {"name": "Hacktvis"},
+  "plugins": [
+    {
+      "name": "video-ps2",
+      "source": "./",
+      "description": "Membuat video pendek 9:16 bergaya cutscene PlayStation 2: dokumenter, komedi, dan kota.",
+      "category": "creative"
+    }
+  ]
+}

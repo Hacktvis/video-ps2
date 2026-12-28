@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Klip __JUDUL__ untuk Flow</title>
+<style>body{font:16px/1.5 system-ui;margin:0;background:#14161c;color:#f1efe8;padding:28px;max-width:980px;margin:auto}a{color:#7fd3cc}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:22px}article{display:flex;gap:14px;background:#1f232c;border-radius:12px;padding:12px}
+img{width:92px;height:164px;object-fit:cover;border-radius:8px}h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin:4px 0 0}p{margin:2px 0 14px;color:#c3c0b6}
+button{font:600 15px system-ui;border:0;border-radius:8px;padding:10px 14px;background:#e3b64b;color:#1a1a1a;cursor:pointer}button.ok{background:#4fa79e}button:focus-visible{outline:3px solid #fff}</style>
+<h1>Klip __JUDUL__ untuk Flow</h1><p>Buka <a href="__URL__" target="_blank" rel="noopener">Flow</a> dan seret gambar di folder ini ke proyeknya, kecuali sudah ada di sana.<br>
+Pengaturan: Video, Frames, 9:16, Omni 1.2 Flash, <b>__RES__, x1</b>, panjang seperti tertulis di tiap kartu.<br>Untuk tiap shot: klik Start, pilih gambar, tempel prompt, kirim, tunggu selesai, unduh.</p><main>__KARTU__</main>
+<script>document.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const t=b.dataset.p;let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}b.textContent=ok?'Tersalin':'Gagal, coba lagi';b.classList.toggle('ok',ok)})</script></html>

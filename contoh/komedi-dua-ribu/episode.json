@@ -1,0 +1,131 @@
+{
+  "mode": "komedi",
+  "judul": "Dua Ribu",
+  "arah": {
+    "perkara": [
+      "parkir"
+    ],
+    "mau": "Bram ingin pergi tanpa membayar parkir dua ribu",
+    "halangan": "Pak Darto tidak pernah terpancing",
+    "aneh": "tarif parkir dua ribu diperdebatkan seperti utang miliaran",
+    "balik": "juru parkirnya pemilik gedung",
+    "akhir": "Hm. Dua ribu."
+  },
+  "tokoh": {
+    "bram": {
+      "nama": "Bram",
+      "rupa": "BRAM (Indonesian man, 32, square face, thick straight eyebrows, broad nose, strong jaw, light brown skin, short black hair gelled straight back, thin goatee, stocky build, loose short-sleeved black shirt with a bold large gold diamond pattern, thin gold chain, oversized gold wristwatch, white slim trousers)",
+      "nada": "shouts, offended and fast",
+      "suara": "Fenrir"
+    },
+    "darto": {
+      "nama": "Pak Darto",
+      "rupa": "PAK DARTO (Indonesian man, 58, long narrow face, deep wrinkles, grey moustache, short grey hair, brown skin, slim build, bright orange parking vest over a dark charcoal suit jacket and white shirt)",
+      "nada": "says calmly, flat and unhurried",
+      "suara": "Algenib"
+    },
+    "rani": {
+      "nama": "Rani",
+      "rupa": "RANI (Indonesian woman, 28, round face, black hair in a tight ponytail, brown skin, plain cream blazer over a dark green blouse, black trousers, holding a brown folder)",
+      "nada": "says out of breath, cheerful",
+      "suara": "Laomedeia"
+    }
+  },
+  "set": {
+    "bram": {
+      "judul": "Bram bicara",
+      "adegan": "The paved parking area in front of a small three-storey cream shop building, bright late afternoon. {bram}, seen from the waist up in the centre, facing slightly to the right, eyebrows raised, mouth slightly open, both arms relaxed at his sides. BACKGROUND: behind him on the left the front of a silver sports car, glass entrance doors, one potted palm, and above his head the upper floors with plain windows and a strip of warm sky. CAMERA: eye level, his eyes at about one third of the picture height.",
+      "hindari": "Exactly one person. No signs, no car badge.",
+      "aksi_diam": "he freezes and swallows"
+    },
+    "darto": {
+      "judul": "Pak Darto bicara",
+      "adegan": "The paved parking area in front of a small three-storey cream shop building, bright late afternoon. {darto}, seen from the waist up in the centre, facing slightly to the left, completely calm, lips closed, arms at his sides. BACKGROUND: a dark green tree, a row of parked red and white motorbikes, a cream wall, and above his head plain windows and a strip of warm sky. CAMERA: eye level, his eyes at about one third of the picture height.",
+      "hindari": "Exactly one person. No signs, no car badge.",
+      "aksi_diam": "he blinks once and does not move"
+    },
+    "rani": {
+      "judul": "Rani datang",
+      "adegan": "The paved parking area in front of a small three-storey cream shop building, bright late afternoon. {rani}, seen from the waist up in the centre in front of the open glass entrance doors, facing slightly to the left, mouth slightly open. BACKGROUND: the bright cream lobby, a potted palm on the right, plain windows above her head. CAMERA: eye level, her eyes at about one third of the picture height.",
+      "hindari": "Exactly one person. No signs, no car badge."
+    },
+    "lebar": {
+      "judul": "Berdua, tanpa dialog",
+      "adegan": "The paved parking area in front of a small three-storey cream shop building, bright late afternoon. Full-body shot of {bram} on the left and {darto} on the right, standing close together in the middle, facing each other. In the foreground grey paving with faded yellow parking lines. BACKGROUND: the silver sports car, the cream building and warm sky above their heads. CAMERA: eye level, several steps away.",
+      "hindari": "Exactly two people. No signs, no car badge.",
+      "aksi_diam": "both stand still; the older man slowly holds out one open palm"
+    },
+    "telapak": {
+      "judul": "Telapak tangan",
+      "adegan": "Close-up of an open weathered brown palm held out towards the viewer, dark charcoal suit sleeve and the edge of a bright orange vest. BACKGROUND: grey paving with a faded yellow line. CAMERA: slightly above the hand.",
+      "hindari": "Exactly one hand with five fingers.",
+      "diam": true
+    }
+  },
+  "shot": [
+    {
+      "set": "bram",
+      "tokoh": "bram",
+      "teks": "PARKIR dua ribu?! Mobilku DUA MILIAR!",
+      "label": "PARKIR RUKO"
+    },
+    {
+      "set": "darto",
+      "tokoh": "darto",
+      "teks": "Hm. Dua ribu, Mas."
+    },
+    {
+      "set": "bram",
+      "tokoh": "bram",
+      "teks": "Nih! Kartu hitam. Tanpa batas."
+    },
+    {
+      "set": "darto",
+      "tokoh": "darto",
+      "teks": "Hm. Mesinnya rusak."
+    },
+    {
+      "set": "bram",
+      "tokoh": "bram",
+      "teks": "Oke! AMBIL jam tanganku!"
+    },
+    {
+      "set": "darto",
+      "tokoh": "darto",
+      "teks": "Hm. Sudah punya tiga."
+    },
+    {
+      "set": "bram",
+      "tokoh": "bram",
+      "teks": "Saya KENAL pemilik gedung ini!"
+    },
+    {
+      "set": "rani",
+      "tokoh": "rani",
+      "teks": "Pak Darto! Rapat direksi, Pak!"
+    },
+    {
+      "set": "bram",
+      "tokoh": "bram",
+      "teks": "Rapat... DIREKSI?"
+    },
+    {
+      "set": "darto",
+      "tokoh": "darto",
+      "teks": "Hm. Gedungnya punya saya."
+    },
+    {
+      "set": "lebar"
+    },
+    {
+      "set": "bram",
+      "tokoh": "bram",
+      "teks": "Jadi... parkirnya gratis, Pak?"
+    },
+    {
+      "set": "telapak",
+      "tokoh": "darto",
+      "teks": "Hm. Dua ribu."
+    }
+  ]
+}

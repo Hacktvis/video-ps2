@@ -1,0 +1,105 @@
+{
+  "mode": "kota",
+  "asal": "Javanese",
+  "judul": "Gresik, Kota dan Alam",
+  "teks": {
+    "isi": "siapa bilang gresik cuma pabrik…"
+  },
+  "resolusi": "720p",
+  "tokoh": {
+    "kawan": "the FRIEND (Javanese man, 24, lean, light brown skin, short slightly wavy black hair, bright turquoise short-sleeved button-up shirt with a small collar, beige trousers, brown sandals)",
+    "aku": "the YOUNG MAN (Javanese man, 24, medium build, brown skin, short straight black hair, bright marigold yellow short-sleeved button-up shirt, dark navy trousers, brown sandals, red string bracelet on the right wrist, which is the wrist on the right side of the picture when he is seen from behind; his left wrist is bare)",
+    "tangan": "the viewer's own brown RIGHT hand and forearm, low-polygon with faceted fingers, a red string bracelet on the wrist, the edge of a bright marigold yellow short sleeve",
+    "lentera": "damar kurung, a box-shaped four-sided paper lantern with a thin bamboo frame and flat sides, painted all over in a simple childlike flat style with small people, boats and trees in vivid red, yellow, green and blue"
+  },
+  "shot": [
+    {
+      "id": "01",
+      "durasi": 2.0,
+      "mulai": 0.3,
+      "jenuh": 0.95,
+      "judul": "Tiba di Bawean",
+      "adegan": "First-person view from a small wooden motorboat speeding towards a white sandbar islet beside Bawean island in the Java Sea, bright clear morning.\nFOREGROUND: {tangan}, gripping the bright red and yellow painted wooden edge of the boat at the lower right; white spray along the side.\nSUBJECT: the pointed painted bow ahead, and {kawan} sitting near the bow wearing an orange life vest over his shirt, seen from behind.\nBACKGROUND: vivid turquoise shallow water turning deep blue, a curved white sandbar with a few coconut palms and two painted fishing boats, behind it the tall dark green forested hills of Bawean island, deep blue sky with solid white clouds.\nCAMERA: seated eye level, looking ahead over the bow.",
+      "aksi": "The boat speeds straight ahead, bouncing gently on the waves; spray flies along the side and the islet slowly grows larger. The hand keeps holding the edge. The friend's shirt flutters; he never turns around.",
+      "kamera": "moves forward together with the boat, looking straight ahead",
+      "hindari": "Exactly one hand of the viewer and one other person seen only from behind. No names on the boats, no flags."
+    },
+    {
+      "id": "02",
+      "durasi": 1.731,
+      "mulai": 0.3,
+      "jenuh": 1,
+      "judul": "Icon Mall",
+      "adegan": "The forecourt of a big modern shopping mall in Gresik, East Java, late morning, deep blue sky.\nFOREGROUND: reddish-brown paving and a bed of bright green shrubs and red flowers, cut off by the bottom edge.\nSUBJECT: {aku} on the left and {kawan} on the right, walking side by side towards the entrance, seen from behind, full body.\nBACKGROUND: the long low mall building, its front leaning outwards like a tilted prism, clad in silver-grey panels, with one wide band of large irregular triangles and polygons in vivid red, yellow, cobalt blue and white like a giant stained-glass mosaic; a covered drop-off canopy on dark pillars; at the right a tall office tower of blue glass with a bright green side; palm trees; many small visitors, families and women in colourful headscarves, a few parked cars and motorbikes in red, white and blue.\nCAMERA: eye level, several steps behind them, slightly low so the mosaic towers over them.",
+      "aksi": "The two men walk forward with steady, even steps. Small visitors in the distance walk to and fro. Palm leaves sway. The building does not move or change.",
+      "kamera": "follows slowly behind them at a constant distance",
+      "hindari": "Exactly two people in front, both seen only from behind. No signs, no letters, no shop names and no logo anywhere on the building."
+    },
+    {
+      "id": "03",
+      "durasi": 1.731,
+      "mulai": 0.4,
+      "jenuh": 1.05,
+      "judul": "Nasi krawu",
+      "adegan": "First-person view of a meal at a busy nasi krawu stall in Gresik, noon, walls painted bright blue and yellow.\nFOREGROUND: {tangan}, entering from the lower right, fingertips together holding a small pinch of white rice with a few thin beef threads just above the food.\nSUBJECT: nasi krawu on a wide glossy green banana leaf, filling the lower half of the picture: a large mound of white rice, topped with a loose fluffy tangle of very finely hand-shredded beef, thin soft brown threads like coarse wool, no thicker than a matchstick, one heap of bright yellow grated coconut, one heap of deep orange-red grated coconut, a spoonful of glossy red chilli sambal; beside it a tall glass of bright orange iced drink; the table covered with a red, white and blue checked cloth.\nBACKGROUND: across the table {kawan}, from the chest up, head lowered, looking down at his own banana leaf and eating with his right hand, neutral stiff expression, lips closed; his face is a crude early-2000s game head: few large flat polygons, hard edges at cheekbones, nose and jaw, a blurry low-resolution skin texture with painted-on narrow eyes, brows and lips, no eye shine; behind him a woman cook in a bright magenta headscarf and green apron serving from enamel basins, hanging bunches of yellow bananas, and through the open front a sunlit street with a red pedicab.\nCAMERA: seated eye level, looking down at the table at an angle; the table edge and the floor are not visible.",
+      "aksi": "The hand lifts the pinch of rice slowly by a few centimetres towards the viewer and stops. The food on the leaf does not change. The friend keeps looking down and tilts his head slightly. The cook in the back moves her arm a little; thin steam rises behind her.",
+      "kamera": "almost static, a very slight drift forwards",
+      "hindari": "Exactly one hand of the viewer, one friend and one cook. No thick beef chunks, strips or slabs. No teeth, no big eyes, no look at the camera. No feet, no cutlery, no packaging, no egg, no signs."
+    },
+    {
+      "id": "04",
+      "durasi": 1.731,
+      "mulai": 0.9,
+      "jenuh": 1.15,
+      "judul": "Danau Kastoba",
+      "adegan": "A narrow forest path opening onto Kastoba, a hidden lake in the middle of Bawean island, early afternoon.\nFOREGROUND: huge tangled tree roots, bright green ferns and red wild flowers, cut off by the bottom edge.\nSUBJECT: {aku} walking down the path towards the water, seen from behind, full body, with {kawan} a few steps ahead of him, also seen from behind.\nBACKGROUND: the still deep emerald-green lake mirroring the forest in simple painted reflections, surrounded by dense tall jungle in many greens and rounded green hills, golden shafts of sunlight between the trees, a blue patch of sky; far at the left edge of the water one small brown deer stands among the ferns.\nCAMERA: eye level, several steps behind them.",
+      "aksi": "The two men walk slowly forward with short, even steps. The leaves sway. Small ripples cross the lake. The deer lifts its head slightly and stays where it is.",
+      "kamera": "follows slowly behind them at a constant distance",
+      "hindari": "Exactly two people, both seen only from behind, and exactly one deer, small and far away. No buildings, no fog."
+    },
+    {
+      "id": "05",
+      "durasi": 1.731,
+      "mulai": 0.9,
+      "jenuh": 1.4,
+      "judul": "Kampung Kemasan",
+      "adegan": "A narrow lane in Kampung Kemasan, the old merchants' quarter of Gresik, warm late afternoon.\nFOREGROUND: an orange cat lying asleep on a doorstep of patterned green and yellow tiles at the lower left, large in the frame.\nSUBJECT: three Javanese boys about ten years old in red, blue and yellow T-shirts and shorts playing with a green plastic ball in the middle of the lane, full body, at medium distance.\nBACKGROUND: rows of tall 1900s merchants' houses mixing Dutch colonial, Chinese and Javanese features, walls in cream, mustard and brick red, tall deep red wooden shutters and doors, slender columns, terracotta roofs, potted plants and pink bougainvillea, colourful laundry across the lane, blue sky with orange-tinted clouds.\nCAMERA: static, very low, just above the ground, looking down the lane.",
+      "aksi": "The boys take small steps and one gently taps the ball to another. The cat stays asleep; its side rises and falls and one ear twitches once. The laundry sways. The houses do not move.",
+      "kamera": "almost static, a very slight drift forwards",
+      "hindari": "Exactly three boys and one cat. No signs, no cars, no motorbikes."
+    },
+    {
+      "id": "06",
+      "durasi": 1.731,
+      "mulai": 1.2,
+      "jenuh": 1.05,
+      "judul": "Tambak saat senja",
+      "adegan": "First-person view from the back seat of a small red motorbike on a narrow straight earth causeway between milkfish ponds in Gresik, glowing sunset.\nFOREGROUND: {tangan}, raised at the upper right, back of the hand towards the viewer, fingers slightly spread in front of the low orange sun.\nSUBJECT: directly ahead, the back of {kawan}, riding the motorbike, wearing a bright red open-face helmet, seen from behind.\nBACKGROUND: pond water on both sides mirroring a sky of deep orange, magenta and violet; green grass on the dykes; a bamboo watch hut on stilts at the left; a flock of white egrets; far away the dark violet silhouette of two factory chimneys.\nCAMERA: eye level of the passenger, looking straight ahead along the causeway.",
+      "aksi": "The causeway and the ponds slide past steadily as the motorbike rides straight ahead with a slight shake. The turquoise shirt flutters. The raised hand trembles slightly and stays raised. The rider never turns his head.",
+      "kamera": "moves forward together with the motorbike, looking straight ahead",
+      "hindari": "Exactly one other person, the rider, seen only from behind. Exactly one hand of the viewer. No number plate."
+    },
+    {
+      "id": "07",
+      "durasi": 1.731,
+      "mulai": 0.3,
+      "jenuh": 1.15,
+      "judul": "Malam damar kurung",
+      "adegan": "A lively night market on the town square of Gresik, deep indigo-violet sky, everything lit by glowing lanterns.\nFOREGROUND: the dark heads and shoulders of two onlookers in a purple headscarf and a black peci cap, cut off by the bottom edge.\nSUBJECT: a stall hung with rows of glowing lanterns, each one a {lentera}; an elderly Javanese woman in a white headscarf and red kebaya hands one lantern to {aku}, seen from the side, with {kawan} standing beside him; gentle closed-mouth smiles, coloured lantern light on their faces.\nBACKGROUND: food stalls with red, blue and yellow awnings and strings of warm bulbs, a dense crowd in colourful clothes, palm trees, the green-lit dome and one minaret of a mosque.\nCAMERA: static, eye level from inside the crowd.",
+      "aksi": "The hanging lanterns sway gently and their light flickers. The woman and the young man both keep holding the lantern and nod slightly. People in the background move slowly.",
+      "kamera": "very slow push in, straight ahead",
+      "hindari": "The lanterns are box-shaped with flat sides, never round and never Chinese lanterns. No letters, no signs, no smoke."
+    },
+    {
+      "id": "08",
+      "durasi": 2.308,
+      "mulai": 0.6,
+      "jenuh": 1,
+      "judul": "Fajar di Bawean",
+      "adegan": "A long curved white sandbar in the sea beside Bawean island at sunrise.\nFOREGROUND: rippled golden-pink sand with footprints and a painted red and turquoise wooden fishing boat bow at the lower left, cut off by the edge.\nSUBJECT: {aku} on the left, carrying low in his right hand, so that it hangs in the gap between the two men, one small glowing {lentera}, and {kawan} on the right, walking away side by side along the sandbar, seen from behind, full body, long blue shadows.\nBACKGROUND: clear turquoise water on both sides, the dark green hills of Bawean with coconut palms ahead, a huge sky of coral, pink, gold and violet with solid clouds, the orange sun just above the hills.\nCAMERA: eye level, several steps behind them.",
+      "aksi": "The two men walk away with slow, short, even steps. The lantern swings slightly and glows. Small waves wash softly along both sides of the sand. Palm leaves sway.",
+      "kamera": "almost static, a very slight drift forwards",
+      "hindari": "Exactly two people, both seen only from behind. The lantern has flat painted sides, never round, never blank."
+    }
+  ]
+}

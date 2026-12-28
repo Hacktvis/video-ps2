@@ -1,0 +1,167 @@
+{
+  "mode": "dokumenter",
+  "judul": "Orang Jawa di Suriname",
+  "narator": {
+    "suara": "Enzo",
+    "style": "warm Indonesian storyteller telling a true story to a friend, natural and conversational, lively intonation with gentle rises and falls, curious, emotionally involved, flowing pace, native Indonesian pronunciation, never robotic or like a newsreader"
+  },
+  "tokoh": {
+    "ibu20": "the WOMAN, aged 20 (Javanese, slim, oval face, brown skin, plain indigo-blue kebaya, brown batik sarong, bare feet, jet black hair in a low bun)",
+    "ibu25": "the WOMAN, aged 25 (Javanese, slim, oval face, brown skin, plain indigo-blue kebaya, brown batik sarong, bare feet, jet black hair in a low bun)",
+    "ibu35": "the WOMAN, aged 35 (Javanese, slim, oval face, brown skin, plain indigo-blue kebaya, brown batik sarong, bare feet, black hair in a low bun)",
+    "ibu57": "the WOMAN, now aged 57 (Javanese, thinner lined oval face, brown skin, faded indigo-blue kebaya, brown batik sarong, grey-streaked hair in a low bun)",
+    "cicit": "the GREAT-GRANDDAUGHTER (Javanese Surinamese, 19, oval face, brown skin, black hair in a low bun, plain indigo-blue T-shirt)",
+    "kain": "a folded cream and brown batik cloth with diagonal wavy stripes, tied into a small bundle"
+  },
+  "shot": [
+    {
+      "id": "01",
+      "narasi": "Kenapa puluhan ribu orang Jawa tinggal di Amerika Selatan?",
+      "durasi": 4.3,
+      "adegan": "The wooden river quay of Paramaribo, Suriname, around 1920, clear morning. {ibu20} stands alone in the centre holding {kain} against her chest, looking to the left at the unfamiliar town. In the foreground a coil of rope and a wooden bollard cut off by the bottom edge. Behind her a row of white wooden colonial houses with dark green shutters and red roofs, tall royal palms, wide brown river on the right. Camera at chest height, from the knees up.",
+      "hindari": "Exactly one person. No signs, no flags.",
+      "aksi": "She blinks and turns her head very slightly. The cloth bundle stays in her arms. Palm leaves sway.",
+      "kamera": "almost static, a very slight drift backwards"
+    },
+    {
+      "id": "02",
+      "narasi": "Tahun 1863, Belanda menghapus perbudakan di Suriname.",
+      "durasi": 4.8,
+      "adegan": "A deserted sugar plantation in Suriname, 1863, early morning. In the foreground three abandoned hoes lie on red earth, cut off by the bottom edge. In the middle an empty dirt path runs between tall green sugar cane. Behind it a brick sugar mill with one tall chimney without smoke, wooden sheds with rusty red roofs, a line of palms, plain blue sky. Camera at knee height, looking down the path.",
+      "hindari": "No people. No chains.",
+      "aksi": "The sugar cane sways slowly in the wind. The tools and buildings do not move.",
+      "kamera": "very slow push in, straight ahead",
+      "ucapan": "Tahun delapan belas enam puluh tiga, Belanda menghapus perbudakan di Suriname."
+    },
+    {
+      "id": "03",
+      "narasi": "Perkebunan butuh buruh murah, maka mereka melirik Jawa.",
+      "durasi": 4.0,
+      "adegan": "A colonial office in The Hague, 1880s, daylight from a tall window on the left. In the foreground a large unlabelled map of Java in cream and olive lies on a dark wooden desk, with a brass compass on it. Behind the desk two Dutch officials in dark brown suits, one with a grey beard, lean over the map; the bearded one rests a finger on the island. Olive wallpaper, bookshelves, a green glass lamp. Camera at desk height.",
+      "hindari": "Exactly two people. No writing on the map.",
+      "aksi": "The bearded man's finger slides slightly along the map. The other man nods once. The map does not change.",
+      "kamera": "very slow push in, straight ahead"
+    },
+    {
+      "id": "04",
+      "narasi": "Agustus 1890, sembilan puluh empat orang Jawa pertama tiba.",
+      "durasi": 4.5,
+      "adegan": "A steamship with a black hull, cream superstructure and one tall funnel lies at a wooden quay on a wide brown river in Suriname, August 1890, late morning. In the foreground the shoulders and heads of two waiting dock workers seen from behind, cut off by the bottom edge. A line of small Javanese men and women in brown batik, dark headcloths and faded blue and white jackets walks down the gangway carrying cloth bundles. Green forest on the far bank. Camera at eye level.",
+      "hindari": "No flags, no name on the ship.",
+      "aksi": "The people walk slowly down the gangway with small steps. Thin smoke rises from the funnel. The ship does not move.",
+      "kamera": "almost static, a very slight drift backwards",
+      "ucapan": "Agustus delapan belas sembilan puluh, sembilan puluh empat orang Jawa pertama tiba."
+    },
+    {
+      "id": "05",
+      "narasi": "Janjinya: kontrak lima tahun, lalu boleh pulang.",
+      "durasi": 3.4,
+      "adegan": "The front yard of a village head's house in Central Java, around 1919, afternoon. In the foreground a low wooden table with a sheet of paper covered in blurry unreadable lines, one dark thumbprint and an open ink pad. {ibu20} kneels behind the table, looking down at the paper, {kain} on her lap. On the right, seen from behind, a man in a cream colonial suit and straw hat. Bamboo house, banana plants, a green rice field, one volcano. Camera at table height.",
+      "hindari": "Exactly two people. No readable writing.",
+      "aksi": "She lowers her eyes slightly to the paper. The man nods once. Banana leaves sway. Nothing on the table moves.",
+      "kamera": "very slow push in, straight ahead"
+    },
+    {
+      "id": "06",
+      "narasi": "Ada yang mendaftar sendiri, ada yang kabarnya ditipu.",
+      "durasi": 3.3,
+      "adegan": "The crowded lower deck of a steamship at sea, around 1919, dim warm light from one oil lamp and a round porthole on the left. {ibu20} sits on a wooden bunk hugging {kain}, looking at the porthole. In the foreground a tin plate and a rolled mat, cut off by the bottom edge. Behind her several Javanese men and women in brown batik and faded blue jackets sit or sleep on wooden bunks. Camera at seated eye level.",
+      "hindari": "",
+      "aksi": "The oil lamp swings gently and its light moves. She blinks slowly. The people behind her barely move.",
+      "kamera": "very slow push in, straight ahead"
+    },
+    {
+      "id": "07",
+      "narasi": "Tetapi upahnya jauh di bawah isi kontrak.",
+      "durasi": 2.9,
+      "adegan": "Pay day at a sugar plantation in Suriname, 1920s, hot noon. In the foreground, on a wooden counter, the weathered open palm of an old male worker, with a rolled-up torn cream shirt sleeve, holds three small copper coins. Behind the counter a Dutch clerk in a white suit writes in a closed-looking ledger without looking up. Behind the hand {ibu25} waits in line, looking at the coins, with three workers in straw hats behind her. Red wooden shed, green cane field. Camera at counter height.",
+      "hindari": "No readable writing. Only the woman wears blue; the sleeve in the foreground is cream, never blue.",
+      "aksi": "The open palm trembles slightly; the coins stay in it. The clerk's pen moves a little.",
+      "kamera": "very slow push in, straight ahead"
+    },
+    {
+      "id": "08",
+      "narasi": "Melanggar kontrak berarti bisa dipidana.",
+      "durasi": 2.5,
+      "adegan": "A small colonial courtroom in Suriname, 1920s, harsh daylight from a window on the right. A thin Javanese worker in a torn cream shirt and brown batik sarong stands in the centre with his head lowered, seen from the side. In the foreground the back of a wooden bench, cut off by the bottom edge. Behind a raised dark desk a Dutch magistrate in a black robe looks down at papers; a policeman in a khaki uniform stands by the door. Olive walls. Camera slightly low.",
+      "hindari": "Exactly three people. No flag, no portrait, no violence.",
+      "aksi": "The worker lowers his head a little more. The magistrate lowers his eyes to the paper. The policeman stands still.",
+      "kamera": "very slow push in, straight ahead"
+    },
+    {
+      "id": "09",
+      "narasi": "Sampai 1939, sekitar tiga puluh ribu orang menyeberang.",
+      "durasi": 4.7,
+      "adegan": "The harbour of Tanjung Priok, Batavia, 1930s, warm late afternoon. A long dense crowd of Javanese families seen from behind, in brown batik, white and faded blue jackets, dark caps and straw hats, moves towards a large ocean steamship with a black hull and cream upper decks on the right. In the foreground stacked wooden trunks and one woven basket, cut off by the bottom edge. Cranes, warehouses with terracotta roofs, plain blue sky. High camera angle over the crowd.",
+      "hindari": "No flags, no signs.",
+      "aksi": "The crowd moves forward very slowly. Thin smoke rises from the ship's funnel. The trunks stay still.",
+      "kamera": "almost static, a very slight drift backwards",
+      "ucapan": "Sampai sembilan belas tiga puluh sembilan, sekitar tiga puluh ribu orang menyeberang."
+    },
+    {
+      "id": "10",
+      "narasi": "Paling banyak seperempatnya yang pulang.",
+      "durasi": 2.5,
+      "adegan": "Sunset at the muddy bank of the Commewijne river, Suriname, 1930s, orange sky. {ibu35} stands on a small wooden jetty seen from behind and slightly from the side, a small daughter in a pale yellow dress holding her hand, both watching a distant steamship leave towards the sea. In the foreground the edge of a wooden canoe, cut off by the bottom edge. Dark green mangroves on both sides, brown water with orange light. Camera at eye level behind them.",
+      "hindari": "Exactly two people, both seen from behind.",
+      "aksi": "The distant ship moves away slowly. The mother's skirt moves in the wind. The girl leans slightly against her.",
+      "kamera": "almost static, a very slight drift backwards"
+    },
+    {
+      "id": "11",
+      "narasi": "Sisanya membuka sawah dan membangun desa sendiri.",
+      "durasi": 3.2,
+      "adegan": "A Javanese-style village in the lowlands of Suriname, late 1930s, bright morning. {ibu35} bends to plant green rice seedlings in a flooded field in the middle. In the foreground a woven basket full of seedlings, cut off by the bottom edge. Behind her a straight canal, small wooden houses on short stilts with palm-leaf roofs, coconut palms, a water buffalo, flat land to the horizon with no mountains. Camera low, just above the water.",
+      "hindari": "Exactly one person in front. No mountains.",
+      "aksi": "She sets one seedling into the mud with a small movement and straightens slightly. The water ripples. The buffalo flicks one ear.",
+      "kamera": "very slow push in, straight ahead"
+    },
+    {
+      "id": "12",
+      "narasi": "Gamelannya mereka tempa dari besi bekas perkebunan.",
+      "durasi": 3.3,
+      "adegan": "Evening in the yard of a wooden house in a Javanese village in Suriname, 1930s, lit by two oil lamps. Three Javanese men in dark caps and brown batik sarongs sit cross-legged on a mat behind home-made gamelan instruments: flat iron bars on rough wooden frames and one gong hammered from a round rusty sheet of metal. In the foreground a hammer and a cut iron pipe, cut off by the bottom edge. {ibu35} listens at the back near the door. Camera at seated eye level.",
+      "hindari": "Exactly four people.",
+      "aksi": "The men tap the bars with small slow movements. The lamp flames flicker. The gong sways very slightly.",
+      "kamera": "very slow push in, straight ahead"
+    },
+    {
+      "id": "13",
+      "narasi": "Januari 1954, seribu orang akhirnya berlayar pulang.",
+      "durasi": 4.6,
+      "adegan": "The harbour of Paramaribo, January 1954, bright noon. {ibu57} stands on the quay in the foreground on the left, seen from the side from the waist up, holding {kain}, watching. In front of her a large ocean ship with a dark hull and white upper decks crowded with small Javanese families in 1950s shirts and dresses waving. White wooden houses, royal palms, brown river. Camera at eye level.",
+      "hindari": "Exactly one person in the foreground. No flags, no name on the ship.",
+      "aksi": "The small people on deck wave slowly. She blinks and holds the cloth a little closer. The ship barely moves.",
+      "kamera": "almost static, a very slight drift backwards",
+      "ucapan": "Januari sembilan belas lima puluh empat, seribu orang akhirnya berlayar pulang."
+    },
+    {
+      "id": "14",
+      "narasi": "Tetapi mereka tidak diturunkan di Jawa, melainkan di Sumatra.",
+      "durasi": 4.1,
+      "adegan": "The harbour of Teluk Bayur, Padang, February 1954, overcast morning. A Javanese family seen from behind, a father in a cream shirt and brown trousers, a mother in a faded red dress and a boy with a cardboard suitcase, stands on the wet quay beside stacked trunks. In front of them steep dark green Sumatran hills, and in the middle distance a Minangkabau house with a tall curved horn-shaped roof. In the foreground a trunk with leather straps, cut off by the bottom edge. Camera behind them at shoulder height.",
+      "hindari": "Exactly three people. No signs, no flags.",
+      "aksi": "The boy looks up slightly at the hills. Thin clouds drift over the hills. The trunks stay still.",
+      "kamera": "very slow push in, straight ahead",
+      "jeda": 0.5
+    },
+    {
+      "id": "15",
+      "narasi": "Di Tongar, mereka membuka hutan dari awal lagi.",
+      "durasi": 2.9,
+      "adegan": "A forest clearing at Tongar, West Sumatra, 1954, morning with shafts of sunlight. A Javanese father in a cream shirt and brown trousers, seen from the side, rests on the handle of an axe beside a freshly cut tree stump. In the foreground cut branches and a machete, cut off by the bottom edge. Behind him a long shed with a palm-leaf roof and woven bamboo walls, a mother in a faded red dress carrying wood, dense tall green jungle, thin smoke. Camera at waist height.",
+      "hindari": "Exactly two people.",
+      "aksi": "He breathes slowly and lowers his head slightly. Both hands and the axe stay still. Thin smoke drifts up behind the shed.",
+      "kamera": "very slow push in, straight ahead"
+    },
+    {
+      "id": "16",
+      "narasi": "Kontraknya lima tahun, tetapi Jawanya bertahan sampai sekarang.",
+      "durasi": 4.5,
+      "adegan": "The front porch of a cream painted wooden house with dark green shutters in Commewijne, Suriname, present day, warm late afternoon. {cicit} stands in the centre wearing the same cream and brown batik cloth with diagonal wavy stripes as a skirt, looking gently at an old framed brown photograph of a woman in a kebaya hanging on the wall at the left. In the foreground a table with a bowl of yellow soup and glasses of tea, cut off by the bottom edge. A garden with palms, a parked blue moped, flat green land. Camera at eye level.",
+      "hindari": "Exactly one person besides the photograph. No readable text.",
+      "aksi": "She tilts her head slightly towards the photograph and her closed mouth softens. Steam rises from the bowl. Leaves sway.",
+      "kamera": "very slow push in, straight ahead"
+    }
+  ]
+}

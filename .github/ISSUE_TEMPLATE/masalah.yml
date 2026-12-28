@@ -1,0 +1,36 @@
+name: Laporan masalah
+description: Sesuatu tidak berjalan sebagaimana mestinya
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Periksa dulu docs/mengatasi-masalah.md. Hapus nama folder pribadi, kunci, dan isi yang tidak ingin dibagikan.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options: [dokumenter, komedi, kota, pemasangan, lainnya]
+    validations: {required: true}
+  - type: textarea
+    id: langkah
+    attributes:
+      label: Yang dilakukan
+      description: Perintah atau permintaan ke Claude, berurutan
+    validations: {required: true}
+  - type: textarea
+    id: pesan
+    attributes:
+      label: Yang terjadi
+      description: Tempel pesannya lengkap
+      render: text
+    validations: {required: true}
+  - type: textarea
+    id: harapan
+    attributes:
+      label: Yang diharapkan
+  - type: textarea
+    id: versi
+    attributes:
+      label: Versi
+      placeholder: "macOS 27.2, ffmpeg 9.1, Claude Code 2.1, video-ps2 1.0.0"
+    validations: {required: true}

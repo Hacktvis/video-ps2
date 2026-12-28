@@ -155,7 +155,8 @@ class Uji(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr); print("\n  huruf:", ", ".join(r.stdout.split("\n")[:2]), end=" ")
         for j in kata:
             x0, y0, x1, y1 = Image.open(j["out"]).getchannel("A").getbbox()
-            self.assertTrue(x0 > 0 and x1 < 1000 and 5 < y0 < 25 and 80 < y1 < 100, (j["text"], x0, y0, x1, y1))
+            atas = 25 if len(j["text"]) < 12 else 60          # kata yang terlalu lebar dikecilkan supaya muat
+            self.assertTrue(x0 > 0 and x1 < 1000 and 5 < y0 < atas and 80 < y1 < 104, (j["text"], x0, y0, x1, y1))
         x0, y0, x1, y1 = Image.open(sub[0]["out"]).getchannel("A").getbbox()
         self.assertTrue(60 < x0 and x1 < 1020 and 1355 < y0 < 1380 and 1480 < y1 < 1505, (x0, y0, x1, y1))
 

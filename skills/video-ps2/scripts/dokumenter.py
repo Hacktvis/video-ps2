@@ -1,9 +1,9 @@
 """Mode dokumenter: satu narator, satu kalimat per shot, satu kata putih di layar (9:16)."""
-import json, math, os, platform, re, subprocess, sys, tempfile
+import json, math, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
+from teks import gambar as gambar_teks
 from umum import ada_audio, berkas, durasi, kredit, muat, punya, sh, waktu_srt
 
-RATA_TENGAH = 1 if platform.machine() == "arm64" else 2   # nilai NSTextAlignmentCenter
 W, H, FPS = 1080, 1920, 30
 TW, TH, TY = 1000, 150, round(H * 0.78) - 75              # kotak teks, berpusat di 78% tinggi layar
 KATA_PER_DETIK = 2.4
@@ -155,41 +155,10 @@ def pas(ep):
     print(f"Durasi disamakan dengan suara: {sum(x['durasi'] for x in baru['shot']):.1f} dtk.")
     cek(baru)
 
-JXA = r"""
-ObjC.import('AppKit'); ObjC.import('CoreGraphics');
-function run(a) {
-  const jobs = JSON.parse($.NSString.stringWithContentsOfFileEncodingError(a[0], 4, null).js);
-  for (const j of jobs) {
-    const rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(
-      null, j.w, j.h, 8, 4, true, false, $.NSDeviceRGBColorSpace, 0, 0);
-    $.NSGraphicsContext.saveGraphicsState;
-    $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));
-    const ps = $.NSMutableParagraphStyle.alloc.init; ps.setAlignment(j.center);
-    const draw = (color, stroke) => {
-      const d = $.NSMutableDictionary.alloc.init;
-      d.setObjectForKey($.NSFont.fontWithNameSize('DINCondensed-Bold', j.size), 'NSFont'); d.setObjectForKey(ps, 'NSParagraphStyle');
-      d.setObjectForKey(color, 'NSColor');
-      if (stroke) { d.setObjectForKey(color, 'NSStrokeColor'); d.setObjectForKey($(stroke), 'NSStrokeWidth'); }
-      $.NSString.alloc.initWithUTF8String(j.text).drawWithRectOptionsAttributes($.NSMakeRect(0, 20, j.w, j.h - 40), 1, d);
-    };
-    $.CGContextSetLineJoin($.NSGraphicsContext.currentContext.CGContext, 1);
-    draw($.NSColor.blackColor, 12);
-    draw($.NSColor.whiteColor, 0);
-    $.NSGraphicsContext.restoreGraphicsState;
-    rep.representationUsingTypeProperties(4, $()).writeToFileAtomically(j.out, true);
-  }
-}
-"""
 
 def gambar_kata(kata, tmp):
     peta = {k: os.path.join(tmp, f"k{i}.png") for i, k in enumerate(dict.fromkeys(kata))}
-    js, dat = os.path.join(tmp, "teks.js"), os.path.join(tmp, "teks.json")
-    open(js, "w").write(JXA)
-    json.dump([dict(text=k, w=TW, h=TH, size=88, center=RATA_TENGAH, out=p) for k, p in peta.items()], open(dat, "w"))
-    sh(["osascript", "-l", "JavaScript", js, dat])
-    for k, p in peta.items():
-        if not os.path.exists(p):
-            sys.exit(f"Teks gagal digambar: {k}")
+    gambar_teks("kata", [dict(text=k, w=TW, h=TH, size=88, out=p) for k, p in peta.items()], tmp)
     return peta
 
 def rakit(ep, keluar, pratinjau):
@@ -258,7 +227,7 @@ def rakit(ep, keluar, pratinjau):
             bagian = list(ex.map(satu, range(len(ep["shot"]))))
         total = sum(p for _, p in bagian)
         daftar = os.path.join(tmp, "daftar.txt")
-        open(daftar, "w").write("".join(f"file '{b}'\n" for b, _ in bagian))
+        open(daftar, "w").write("".join(f"file '{os.path.basename(b)}'\n" for b, _ in bagian))
         cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", daftar]
         fc = "[0:a]acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120[d]"
         if ep.get("musik"):

@@ -1,11 +1,11 @@
 """Mode komedi: dialog tokoh, beberapa shot per klip, subtitle kuning, suara teredam."""
-import json, math, os, platform, re, subprocess, sys, tempfile
+import json, math, os, re, subprocess, sys, tempfile
 import numpy as np
+from teks import gambar as gambar_teks
 from umum import ada_audio, berkas, durasi, kredit, sh, waktu_srt
 
 KATA_PER_DETIK = 2.2
 MAKS_KATA = 9
-RATA_TENGAH = 1 if platform.machine() == "arm64" else 2   # nilai NSTextAlignmentCenter
 FPS = 24
 KANVAS = {"4:3": (960, 720), "9:16": (1080, 1920), "9:16-kotak": (1080, 1920)}
 _bingkai = {}
@@ -121,34 +121,6 @@ def cek(ep):
     print("Siap." if not masalah else f"{len(masalah)} masalah harus diperbaiki.")
     return not masalah
 
-JXA = r"""
-ObjC.import('AppKit'); ObjC.import('CoreGraphics');
-function run(a) {
-  const jobs = JSON.parse($.NSString.stringWithContentsOfFileEncodingError(a[0], 4, null).js);
-  for (const j of jobs) {
-    const rep = $.NSBitmapImageRep.alloc.initWithBitmapDataPlanesPixelsWidePixelsHighBitsPerSampleSamplesPerPixelHasAlphaIsPlanarColorSpaceNameBytesPerRowBitsPerPixel(
-      null, j.w, j.h, 8, 4, true, false, $.NSDeviceRGBColorSpace, 0, 0);
-    $.NSGraphicsContext.saveGraphicsState;
-    $.NSGraphicsContext.setCurrentContext($.NSGraphicsContext.graphicsContextWithBitmapImageRep(rep));
-    const ps = $.NSMutableParagraphStyle.alloc.init; ps.setAlignment(j.center);
-    const font = $.NSFont.fontWithNameSize('Arial-BoldMT', j.size);
-    const draw = (color, stroke) => {
-      const d = $.NSMutableDictionary.alloc.init;
-      d.setObjectForKey(font, 'NSFont'); d.setObjectForKey(ps, 'NSParagraphStyle');
-      d.setObjectForKey(color, 'NSColor');
-      if (stroke) { d.setObjectForKey(color, 'NSStrokeColor'); d.setObjectForKey($(stroke), 'NSStrokeWidth'); }
-      const s = $.NSString.alloc.initWithUTF8String(j.text);
-      const box = s.boundingRectWithSizeOptionsAttributes($.NSMakeSize(j.w * 0.86, j.h), 1, d);
-      s.drawWithRectOptionsAttributes($.NSMakeRect(j.w * 0.07, j.bottom, j.w * 0.86, Math.ceil(box.size.height)), 1, d);
-    };
-    $.CGContextSetLineJoin($.NSGraphicsContext.currentContext.CGContext, 1);  // sudut bulat, tanpa duri di huruf M
-    draw($.NSColor.blackColor, 14);
-    draw(j.putih ? $.NSColor.whiteColor : $.NSColor.colorWithSRGBRedGreenBlueAlpha(0.98, 0.941, 0, 1), 0);
-    $.NSGraphicsContext.restoreGraphicsState;
-    rep.representationUsingTypeProperties(4, $()).writeToFileAtomically(j.out, true);
-  }
-}
-"""
 
 # ---------------------------------------------------------------- satu gambar per sudut kamera
 MAKS_KLIP, JEDA = 10, .5          # detik ke-11 dst. dua kali lipat; jeda antarbaris harus terdengar supaya bisa dipotong
@@ -332,15 +304,6 @@ def belah(ep, rekaman, tokoh, timpa):
     dokumenter.belah({"_dir": ep["_dir"], "shot": [dict(id=str(s["_no"]), suara=s["suara"], narasi=s["teks"]) for s in baris]}, rekaman, timpa)
 
 
-def gambar_subtitle(jobs, tmp):
-    js, dat = os.path.join(tmp, "sub.js"), os.path.join(tmp, "sub.json")
-    open(js, "w").write(JXA)
-    json.dump(jobs, open(dat, "w"))
-    sh(["osascript", "-l", "JavaScript", js, dat])
-    for j in jobs:
-        if not os.path.exists(j["out"]):
-            sys.exit("Subtitle gagal digambar: " + j["text"])
-
 def rakit(ep, keluar):
     if not cek(ep):
         sys.exit("Perbaiki masalah di atas dulu.")
@@ -367,16 +330,16 @@ def rakit(ep, keluar):
         for i, (_, s) in enumerate(shots):
             pj = round((s["selesai"] - s["mulai"]) * FPS) / FPS
             if s.get("teks"):
-                jobs.append(dict(text=s["teks"], w=W, h=H, size=uk, bottom=dasar, center=RATA_TENGAH,
+                jobs.append(dict(text=s["teks"], w=W, h=H, size=uk, bottom=dasar,
                                  out=os.path.join(tmp, f"s{i}.png")))
                 srt.append((t + s.get("jeda", 0), t + pj, s["teks"]))
             if s.get("label"):       # keterangan di atas gambar, misalnya nama kasus atau tempat
                 puncak = {"4:3": H, "9:16": H - 220, "9:16-kotak": (H + vh) // 2}[fmt]
-                jobs.append(dict(text=s["label"], w=W, h=H, size=uk, bottom=puncak - 26 - round(uk * 1.25), center=RATA_TENGAH,
+                jobs.append(dict(text=s["label"], w=W, h=H, size=uk, bottom=puncak - 26 - round(uk * 1.25),
                                  putih=True, out=os.path.join(tmp, f"l{i}.png")))
             t += pj
         if jobs:
-            gambar_subtitle(jobs, tmp)
+            gambar_teks("subtitle", jobs, tmp)
         bagian = []
         for i, (k, s) in enumerate(shots):
             klip = berkas(ep, s.get("file", k["file"]))
@@ -435,7 +398,7 @@ def rakit(ep, keluar):
                       "-t", f"{pj:.5f}", out])
             bagian.append(out)
         daftar = os.path.join(tmp, "daftar.txt")
-        open(daftar, "w").write("".join(f"file '{b}'\n" for b in bagian))
+        open(daftar, "w").write("".join(f"file '{os.path.basename(b)}'\n" for b in bagian))
         # dialog dan efek diredam seperti cutscene PS2; musik tidak ikut diredam
         rantai = "acompressor=threshold=-20dB:ratio=3:attack=5:release=80"
         if redam:
@@ -461,6 +424,8 @@ def rakit(ep, keluar):
 
 def perbesar(ep, sumber):
     """Klip -> 2x dengan VideoToolbox -> turunkan ke 480 baris. Audio disalin tanpa diubah."""
+    if sys.platform != "darwin":
+        sys.exit("perbesar memakai fungsi macOS dan hanya untuk episode format lama.")
     folder = os.path.join(ep["_dir"], "klip-480p")
     os.makedirs(folder, exist_ok=True)
     with open(sumber, encoding="utf-8") as f:

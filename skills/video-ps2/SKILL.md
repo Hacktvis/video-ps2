@@ -13,7 +13,7 @@ Setiap gambar 9:16 menjadi bingkai pertama satu klip. Baca **satu** berkas mode,
 | `references/komedi.md` | skit, serial | dialog, 12-16 shot dari 3-5 gambar, sekitar 30 dtk |
 | `references/kota.md` | rasa sebuah tempat | satu kalimat, 8 shot, lagu, sekitar 14 dtk |
 
-Mulai setiap perintah Bash dengan `KIT(){ uv run -q --no-project "<folder skill>/scripts/ps2.py" "$@"; }`. `EP` = `episode/<nama>` di folder kerja.
+Mulai setiap perintah Bash dengan `KIT(){ uv run -q --no-project "<folder skill>/scripts/ps2.py" "$@"; }`. Di PowerShell: `function KIT { uv run -q --no-project "<folder skill>/scripts/ps2.py" @args }`. `EP` = `episode/<nama>` di folder kerja.
 
 ## Alur
 

@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy"]
+# dependencies = ["numpy", "pillow"]
 # ///
 """Ujian otomatis tanpa kredit: gambar, klip, dan suara dibuat dari kode.
 
     uv run --no-project tes/uji.py            semua ujian yang bisa jalan di komputer ini
     uv run --no-project tes/uji.py -k kota    hanya yang namanya memuat "kota"
 
-Ujian merakit dokumenter dan komedi memakai AppKit, jadi dilewati di luar macOS.
+Isi UJI_SIMPAN dengan alamat folder untuk menyimpan contoh teks yang digambar di komputer ini.
 """
 import json, os, pathlib, re, subprocess, sys, tempfile, unittest, wave
 import numpy as np
 
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKILL = os.path.join(AKAR, "skills", "video-ps2")
-MAC = sys.platform == "darwin"
 
 
-def alat(*a, gagal=False):
-    r = subprocess.run([sys.executable, os.path.join(SKILL, "scripts", "ps2.py"), *map(str, a)], capture_output=True, text=True)
+def alat(*a, gagal=False, **env):
+    r = subprocess.run([sys.executable, os.path.join(SKILL, "scripts", "ps2.py"), *map(str, a)], capture_output=True, encoding="utf-8", env={**os.environ, **env})
     if not gagal and r.returncode:
         raise AssertionError(f"ps2.py {' '.join(map(str, a))}\n{r.stdout}\n{r.stderr}")
     return r.stdout + r.stderr
@@ -127,7 +126,6 @@ class Uji(unittest.TestCase):
         h = os.path.join(self.d, "hasil.mp4")
         self.assertEqual(ukuran(h), "720,1280"); self.assertAlmostEqual(detik(h), sum(s["durasi"] for s in ep["shot"]), delta=.15)
 
-    @unittest.skipUnless(MAC, "teks dokumenter digambar dengan AppKit")
     def test_dokumenter_sampai_hasil(self):
         simpan(self.d, self.dokumenter()); w = os.path.join(self.d, "r.wav"); rekaman(w, [2.6, 3.4, 4.0]); alat("belah", self.d, w)
         for i in (1, 2, 3):
@@ -136,7 +134,6 @@ class Uji(unittest.TestCase):
         self.assertEqual(ukuran(h), "1080,1920"); self.assertAlmostEqual(detik(h), sum(s["durasi"] for s in baca(self.d)["shot"]), delta=.15)
         self.assertTrue(os.path.exists(os.path.join(self.d, "hasil.srt")))
 
-    @unittest.skipUnless(MAC, "subtitle komedi digambar dengan AppKit")
     def test_komedi_sampai_hasil(self):
         ep = {"mode": "komedi", "judul": "Uji", "arah": {"perkara": ["parkir"], "mau": "a", "halangan": "b", "aneh": "c", "balik": "d", "akhir": "e"},
               "tokoh": {"a": {"nama": "A", "rupa": "A MAN", "nada": "says"}},
@@ -145,6 +142,29 @@ class Uji(unittest.TestCase):
         simpan(self.d, ep); gambar(f"{self.d}/gambar/a.png", 1); gambar(f"{self.d}/gambar/benda.png", 2)
         klip(f"{self.d}/gambar/a.png", f"{self.d}/klip/a.mp4", 3); alat("rakit", self.d)
         self.assertEqual(ukuran(os.path.join(self.d, "hasil.mp4")), "1080,1920")
+
+    def test_teks_pillow_terbaca_dan_tidak_terpotong(self):
+        """Jalur Windows dan Linux; di macOS dijalankan juga supaya kerusakannya ketahuan lebih awal."""
+        from PIL import Image
+        simpan_ke = os.environ.get("UJI_SIMPAN") or self.d; os.makedirs(simpan_ke, exist_ok=True); o = lambda n: os.path.join(simpan_ke, n)
+        kata = [dict(text=t, w=1000, h=150, size=88, out=o(f"kata{i}.png")) for i, t in enumerate(["SURINAME", "1863", "DIPERTANGGUNGJAWABKANNYA"])]
+        sub = [dict(text="PARKIR dua ribu?! Mobilku DUA MILIAR!", w=1080, h=1920, size=62, bottom=420, out=o("sub0.png")),
+               dict(text="PARKIR RUKO", w=1080, h=1920, size=62, bottom=1596, putih=True, out=o("sub1.png"))]
+        kode = "import sys, json; sys.path.insert(0, sys.argv[1]); import teks; k, s = json.loads(sys.argv[2]); teks.gambar('kata', k, '.'); teks.gambar('subtitle', s, '.'); print(teks.cari_huruf('sempit')); print(teks.cari_huruf('tebal'))"
+        r = subprocess.run([sys.executable, "-X", "utf8", "-B", "-c", kode, os.path.join(SKILL, "scripts"), json.dumps([kata, sub])], capture_output=True, encoding="utf-8", env={**os.environ, "VIDEO_PS2_TEKS": "pillow"})
+        self.assertEqual(r.returncode, 0, r.stderr); print("\n  huruf:", ", ".join(r.stdout.split("\n")[:2]), end=" ")
+        for j in kata:
+            x0, y0, x1, y1 = Image.open(j["out"]).getchannel("A").getbbox()
+            self.assertTrue(x0 > 0 and x1 < 1000 and 5 < y0 < 25 and 80 < y1 < 100, (j["text"], x0, y0, x1, y1))
+        x0, y0, x1, y1 = Image.open(sub[0]["out"]).getchannel("A").getbbox()
+        self.assertTrue(60 < x0 and x1 < 1020 and 1355 < y0 < 1380 and 1480 < y1 < 1505, (x0, y0, x1, y1))
+
+    def test_folder_dengan_spasi_petik_dan_huruf_asing(self):
+        d = os.path.join(self.d, "Budi's vidéo é"); simpan(d, {**self.dokumenter(), "judul": "Uji…"})
+        w = os.path.join(d, "rekaman saya.wav"); rekaman(w, [2.6, 3.4, 4.0]); alat("belah", d, w)
+        for i in (1, 2, 3):
+            gambar(f"{d}/gambar/s0{i}.png", i)
+        self.assertIn("Uji…", alat("rakit", d, "--pratinjau")); self.assertEqual(ukuran(os.path.join(d, "pratinjau.mp4")), "1080,1920")
 
     def test_tautan_dokumen_ada(self):
         for akar, d, fs in os.walk(AKAR):

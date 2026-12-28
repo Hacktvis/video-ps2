@@ -8,22 +8,34 @@ Periksa semuanya sekaligus dari folder repositori:
 ./install.sh --periksa
 ```
 
+Di Windows:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1 -Periksa
+```
+
 ## 1. Komputer dan program
 
 | Kebutuhan | Teruji dengan | Wajib? | Bila tidak ada |
 |---|---|---|---|
-| macOS | 27.2, Apple Silicon | untuk dokumenter dan komedi | teks di layar tidak bisa digambar, perakitan berhenti |
+| macOS, Windows 10/11, atau Linux | macOS 27.2 Apple Silicon; Windows dan Ubuntu di GitHub | ya | |
 | Claude Code | 2.1 | ya | skill tidak berjalan |
 | ffmpeg dan ffprobe | 9.1, dengan libx264 | ya | tidak ada yang bisa diperiksa atau dirakit |
 | uv | 0.14 | ya | alat Python tidak berjalan |
-| curl | bawaan macOS | ya | gambar Figma tidak bisa diunduh otomatis |
+| curl | bawaan macOS dan Windows 10 ke atas | ya | gambar Figma tidak bisa diunduh otomatis |
 | Xcode Command Line Tools | Swift 6 | tidak | hanya perintah `perbesar` untuk episode format lama yang butuh, itu pun di macOS 26 ke atas |
 
-Python 3.10 ke atas dan `numpy` **tidak perlu** dipasang sendiri; `uv` mengunduh dan menyimpannya terpisah saat pertama dipakai. Huruf yang dipakai (DIN Condensed Bold dan Arial Bold) sudah ada di macOS.
+Python 3.10 ke atas, `numpy`, dan `pillow` **tidak perlu** dipasang sendiri; `uv` mengunduh dan menyimpannya terpisah saat pertama dipakai. Huruf yang dipakai (DIN Condensed Bold dan Arial Bold) sudah ada di macOS.
 
-Mac dengan prosesor Intel, Linux, dan Windows belum diuji secara langsung. Mode kota tidak memakai fungsi khusus macOS, dan ujian otomatis di GitHub menjalankannya di Linux.
+Di Windows, hurufnya Bahnschrift dan Arial Bold, juga bawaan. Di Linux, pasang Liberation Sans atau DejaVu Sans.
 
-### Memasang program dengan Homebrew
+Windows dan Linux diuji otomatis di GitHub dengan bahan tiruan, untuk ketiga mode sampai jadi video. Alur penuh bersama Figma dan Flow sejauh ini baru dijalankan di macOS. Mac dengan prosesor Intel belum diuji.
+
+### Memasang program di Windows
+
+Lihat [panduan Windows](windows.md#1-pasang-programnya).
+
+### Memasang program di macOS dengan Homebrew
 
 Bila `brew` belum ada, ikuti petunjuk di [brew.sh](https://brew.sh). Lalu:
 
@@ -76,15 +88,15 @@ Hanya untuk narator dokumenter, atau komedi dengan `"suara": "tts"`.
 - Suara bawaan: Enzo, cadangan Zali.
 - Unduh sebagai **WAV**. Rekaman tidak tersimpan otomatis di sana.
 
-## 5. Izin di macOS
+## 5. Folder unduhan
 
-- Alat membaca berkas baru di `~/Downloads`. Bila macOS menanyakan izin untuk aplikasi terminal atau Claude, izinkan. Bila Anda tidak mau, sebutkan berkasnya langsung: `ps2.py beres EPISODE berkas1.mp4 berkas2.mp4`.
+- Alat membaca berkas baru di folder Downloads Anda. Bila macOS menanyakan izin untuk aplikasi terminal atau Claude, izinkan. Bila Anda tidak mau, sebutkan berkasnya langsung: `ps2.py beres EPISODE berkas1.mp4 berkas2.mp4`.
 - Unduhan di browser harus masuk ke folder Downloads bawaan, atau sebutkan berkasnya seperti di atas.
 
 ## Daftar periksa
 
-- [ ] `./install.sh --periksa` tidak menampilkan KURANG
+- [ ] Pemeriksaan prasyarat tidak menampilkan KURANG
 - [ ] `/mcp` di Claude Code menunjukkan Figma terhubung
 - [ ] Flow terbuka dan sisa kreditnya cukup
 - [ ] AI Studio terbuka (khusus dokumenter)
-- [ ] Browser mengunduh ke `~/Downloads`
+- [ ] Browser mengunduh ke folder Downloads

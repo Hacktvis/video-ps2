@@ -13,6 +13,7 @@
 | `umum.py` | gaya gambar, kredit, halaman salin, pencocokan klip, lembar periksa |
 | `dokumenter.py` | pemotongan narasi, kata di layar, perakitan |
 | `komedi.py` | jadwal ucapan, pencarian ucapan di klip, subtitle, perakitan |
+| `teks.py` | kata putih dan subtitle: AppKit di macOS, Pillow di sistem lain |
 | `kota.py` | ketukan lagu, musik dari kode, huruf piksel, perakitan |
 | `upscale.swift` | pembesar klip lama, dipakai hanya oleh `perbesar` |
 

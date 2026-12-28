@@ -1,6 +1,6 @@
 # Mengatasi masalah
 
-[← README](../README.md)
+[← README](../README.md) · Khusus Windows: [windows.md](windows.md#bila-macet)
 
 ## Pemasangan
 
@@ -18,8 +18,10 @@ Bila tidak ada, tautannya mungkin putus karena folder repositori dipindahkan. Ja
 brew install uv ffmpeg
 ```
 
+Di Windows: `winget install astral-sh.uv` dan `winget install Gyan.FFmpeg`, lalu buka terminal baru.
+
 ### `Unknown encoder 'libx264'`
-ffmpeg Anda dibuat tanpa H.264. Pasang versi Homebrew.
+ffmpeg Anda dibuat tanpa H.264. Pasang versi Homebrew, atau Gyan.FFmpeg di Windows.
 
 ## Gambar
 
@@ -34,7 +36,7 @@ Warnanya terlalu lemah atau terlalu terang. Sebutkan warna tiap bidang besar dan
 
 ## Suara
 
-### `Belum ada rekaman .wav baru di ~/Downloads`
+### `Belum ada rekaman .wav baru di ...`
 Rekamannya belum diunduh, berformat selain WAV, atau dibuat sebelum `salin.html`. Sebutkan berkasnya langsung:
 
 ```bash
@@ -70,12 +72,15 @@ Panjang klip di Flow tidak sesuai kartu. Buat ulang dengan panjang yang tertulis
 
 ## Perakitan
 
-### `osascript` tidak ditemukan
-Dokumenter dan komedi menggambar teksnya dengan fungsi macOS dan tidak bisa dirakit di sistem lain.
+### `Tidak ada huruf yang cocok`
+Di Linux, pasang Liberation Sans atau DejaVu Sans, misalnya `sudo apt install fonts-liberation`. Atau tunjuk berkas `.ttf` lewat `VIDEO_PS2_HURUF`.
+
+### `sedang dibuka program lain`
+Tutup pemutar yang sedang menayangkan `hasil.mp4`, lalu jalankan lagi.
 
 ### Hasil lama hilang?
 Tidak. Setiap perakitan baru menyisihkan yang lama sebagai `hasil-v1.mp4`, `hasil-v2.mp4`, dan seterusnya.
 
 ## Masih macet
 
-Buka issue dengan formulir **Laporan masalah**. Sertakan perintah, pesan lengkap, versi macOS, dan `ffmpeg -version`. Hapus dulu nama folder pribadi dan isi yang tidak ingin dibagikan.
+Buka issue dengan formulir **Laporan masalah**. Sertakan perintah, pesan lengkap, versi sistem operasi, dan `ffmpeg -version`. Hapus dulu nama folder pribadi dan isi yang tidak ingin dibagikan.

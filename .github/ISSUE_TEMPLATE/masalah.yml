@@ -32,5 +32,5 @@ body:
     id: versi
     attributes:
       label: Versi
-      placeholder: "macOS 27.2, ffmpeg 9.1, Claude Code 2.1, video-ps2 1.0.0"
+      placeholder: "macOS 27.2 atau Windows 11, ffmpeg 9.1, Claude Code 2.1, video-ps2 1.0.0"
     validations: {required: true}

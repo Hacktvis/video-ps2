@@ -10,10 +10,11 @@ Jangan membuka issue. Pakai **Security → Report a vulnerability** di repositor
 
 ## Yang dilakukan alat ini di komputer Anda
 
-- Membaca `~/Downloads`, hanya berkas `.mp4` dan `.wav` yang lebih baru daripada halaman salin episode.
+- Membaca folder unduhan Anda, hanya berkas `.mp4` dan `.wav` yang lebih baru daripada halaman salin episode.
 - Menulis di folder episode. Gambar, klip, dan hasil lama disisihkan dengan akhiran `-v1`; potongan suara hanya diganti bila Anda memakai `--timpa`.
 - Mengunduh gambar dari tautan `https://` yang diberikan kepada perintah `unduh`.
-- Menjalankan `ffmpeg`, `ffprobe`, `curl`, `osascript`, dan `open`; `swiftc` hanya untuk perintah `perbesar`.
+- Menjalankan `ffmpeg`, `ffprobe`, dan `curl`. Di macOS juga `osascript`, `open`, dan `swiftc` (hanya untuk `perbesar`); di Windows `explorer`; di Linux `xdg-open`.
+- Di Windows, membaca satu nilai registri untuk mengetahui letak folder Downloads.
 
 Alat ini tidak meminta, menyimpan, atau mengirim kata sandi dan kunci API. Masuk ke Figma, Flow, dan AI Studio dilakukan di layanan masing-masing.
 

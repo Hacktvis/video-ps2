@@ -6,7 +6,7 @@
 
 [![Uji](https://github.com/Hacktvis/video-ps2/actions/workflows/uji.yml/badge.svg)](https://github.com/Hacktvis/video-ps2/actions/workflows/uji.yml)
 [![Lisensi: MIT](https://img.shields.io/badge/lisensi-MIT-blue.svg)](LICENSE)
-![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey.svg)
+![Platform: macOS, Windows, Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 
 Bahasa Indonesia · [English](README.en.md)
 
@@ -93,10 +93,10 @@ Naskah ketiganya ada di [`contoh/`](contoh/README.md) dan bisa langsung diperiks
 
 | Kebutuhan | Untuk | Cara mendapatkan |
 |---|---|---|
-| **macOS** | menggambar teks dokumenter dan komedi | teruji di macOS 27, Apple Silicon |
+| **macOS, Windows 10/11, atau Linux** | menjalankan alatnya | dipakai sehari-hari di macOS; Windows dan Linux lewat ujian otomatis |
 | **Claude Code** | menjalankan skill | [panduan pemasangan](https://code.claude.com/docs) |
-| **ffmpeg** | merakit video | `brew install ffmpeg` |
-| **uv** | menjalankan alat Python; Python dan numpy diurus otomatis | `brew install uv` |
+| **ffmpeg** | merakit video | macOS: `brew install ffmpeg` · Windows: `winget install Gyan.FFmpeg` |
+| **uv** | menjalankan alat Python; Python dan pustakanya diurus otomatis | macOS: `brew install uv` · Windows: `winget install astral-sh.uv` |
 | **Akun Figma + konektornya** | membuat gambar | [cara menghubungkan](docs/prasyarat.md#2-figma) |
 | **Akun Google Flow** | membuat klip | [flow.google.com](https://flow.google.com) |
 | **Akun Google AI Studio** | suara narator (dokumenter) | [aistudio.google.com](https://aistudio.google.com) |
@@ -111,8 +111,20 @@ Penjelasan tiap baris, cara memeriksanya, dan apa yang terjadi bila tidak ada: [
 git clone https://github.com/Hacktvis/video-ps2.git
 ```
 
+Di macOS dan Linux:
+
 ```bash
 cd video-ps2 && ./install.sh
+```
+
+Di Windows (PowerShell biasa, tanpa admin):
+
+```powershell
+cd video-ps2
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
 ```
 
 Pemasang memeriksa prasyarat dan tidak pernah menimpa skill yang sudah ada. Buka sesi Claude Code baru sesudahnya.
@@ -210,7 +222,7 @@ Klip terpendek 3 detik. Gambar Figma memakai kredit AI Figma secara terpisah. Ca
 ```text
 video-ps2/
 ├── README.md, README.en.md
-├── install.sh                  pemasang dan pemeriksa prasyarat
+├── install.sh, install.ps1     pemasang untuk macOS/Linux dan Windows
 ├── skills/video-ps2/           skillnya; hanya folder ini yang dibaca Claude
 │   ├── SKILL.md                alur dan aturan umum
 │   ├── references/             aturan tiap mode
@@ -226,7 +238,7 @@ video-ps2/
 ## Batasan yang perlu diketahui
 
 - **Belum bisa sepenuhnya otomatis.** Klip dikirim oleh Anda. Saat dicoba, Flow menolak pengiriman dari browser yang dikendalikan Claude dengan pesan "unusual activity", dan skill ini tidak mencoba mengakalinya.
-- **Hanya macOS** untuk dokumenter dan komedi. Mode kota menggambar teksnya sendiri, jadi tidak bergantung pada macOS.
+- **Windows dan Linux diuji otomatis**, dengan bahan tiruan. Alur penuh bersama Figma dan Flow sejauh ini baru dijalankan di macOS. Huruf di layar sedikit berbeda; lihat [panduan Windows](docs/windows.md).
 - **Komedi format baru** (satu gambar per sudut kamera) sudah diuji dengan satu tokoh di Flow, belum dengan satu episode penuh dua tokoh.
 - **Figma hanya menerima teks**, jadi wajah tokoh mirip antargambar, tidak identik.
 - **Waktu kata di layar** adalah perkiraan yang dikunci ke jeda rekaman, bukan pengenalan ucapan.
@@ -238,6 +250,7 @@ video-ps2/
 |---|---|
 | [Prasyarat](docs/prasyarat.md) | komputer, program, akun, dan cara memeriksanya |
 | [Pemasangan](docs/pemasangan.md) | semua cara memasang, memperbarui, melepas |
+| [Windows](docs/windows.md) | memasang, memakai, dan mengatasi masalah di Windows |
 | [Tutorial](docs/tutorial.md) | satu dokumenter dari awal sampai jadi |
 | [Mode](docs/mode.md) | cara kerja dokumenter, komedi, dan kota |
 | [Perintah](docs/perintah.md) | semua perintah `ps2.py` |

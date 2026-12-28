@@ -12,6 +12,8 @@ Pakai formulir di tab **Issues**. Untuk celah keamanan, ikuti [SECURITY.md](SECU
 brew install ffmpeg uv
 ```
 
+Di Windows, lihat [docs/windows.md](docs/windows.md#1-pasang-programnya).
+
 ```bash
 git clone https://github.com/Hacktvis/video-ps2.git && cd video-ps2
 ```
@@ -26,6 +28,7 @@ uv run --no-project tes/uji.py
 - **Perbaikan bug disertai ujian** yang gagal sebelum diperbaiki.
 - **Gaya gambar** (`BENTUK` dan `WARNA` di `umum.py`) hanya diubah dengan gambar sebelum dan sesudah. Bagian yang tampak berlebihan biasanya mencegah cacat yang pernah terjadi.
 - **`SKILL.md` dan `references/`** dibaca Claude setiap kali, jadi buat sependek mungkin. Penjelasan panjang masuk ke `docs/`.
+- **Jangan memakai fungsi yang hanya ada di satu sistem** tanpa jalur untuk sistem lain. Ujian berjalan di Windows dan Linux pada setiap pull request.
 - **Tarif dan nama model** disertai bulan dan tautan sumbernya.
 - **Bahasa:** petunjuk dan pesan dalam bahasa Indonesia yang sederhana; `adegan` dan gerak dalam bahasa Inggris. Bila `README.md` berubah, sesuaikan `README.en.md`.
 - Jangan menyertakan lagu, wajah orang nyata, merek, atau karya orang lain.

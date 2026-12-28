@@ -16,6 +16,12 @@ uv run --no-project skills/video-ps2/scripts/ps2.py PERINTAH EPISODE [pilihan]
 KIT(){ uv run -q --no-project ~/.claude/skills/video-ps2/scripts/ps2.py "$@"; }
 ```
 
+Di PowerShell:
+
+```powershell
+function KIT { uv run -q --no-project "$HOME\.claude\skills\video-ps2\scripts\ps2.py" @args }
+```
+
 ## Daftar perintah
 
 | Perintah | Mode | Gunanya |
@@ -31,14 +37,14 @@ KIT(){ uv run -q --no-project ~/.claude/skills/video-ps2/scripts/ps2.py "$@"; }
 | `lagu EP lagu.mp3 [--pasang]` | kota | mencari ketukan dan mengusulkan panjang shot |
 | `rakit EP [-o berkas.mp4]` | semua | merakit; hasil lama disimpan sebagai `hasil-v1.mp4`, `-v2`, dan seterusnya |
 | `rakit EP --pratinjau` | dokumenter | merakit dari gambar diam, tanpa klip |
-| `perbesar EP` | komedi format lama | memperbesar klip 360p ke 480p, macOS 26 ke atas |
+| `perbesar EP` | komedi format lama | memperbesar klip 360p ke 480p, hanya macOS 26 ke atas |
 
 ## Pilihan
 
 | Pilihan | Berlaku untuk | Arti |
 |---|---|---|
 | `--timpa` | `ambil`, `beres`, `belah` | mengganti yang sudah ada; klip lama tetap disimpan sebagai `-v1` |
-| `--buka` | `halaman`, `beres` | membuka halaman di browser dan foldernya di Finder |
+| `--buka` | `halaman`, `beres` | membuka halaman di browser dan folder gambarnya |
 | `--pasang` | `lagu` | menulis usulan ke `episode.json` |
 | `--pratinjau` | `rakit` | lihat di atas |
 | `-o`, `--keluar` | `rakit` | nama berkas hasil |
@@ -58,7 +64,7 @@ KIT halaman episode/nama --buka
 KIT beres episode/nama
 ```
 
-`beres` boleh dijalankan berkali-kali. Ia hanya melihat berkas di `~/Downloads` yang lebih baru daripada `salin.html`, dan melaporkan apa yang belum ada.
+`beres` boleh dijalankan berkali-kali. Ia hanya melihat berkas di folder unduhan yang lebih baru daripada `salin.html`, dan melaporkan apa yang belum ada.
 
 ## Isi folder episode
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = ["numpy"]
+# dependencies = ["numpy", "pillow; sys_platform != 'darwin'"]
 # ///
 """Satu alat untuk video PS2: mode dokumenter, komedi, kota. EP = folder episode atau berkas .json-nya.
 
@@ -17,7 +17,9 @@
   perbesar EP                      komedi format lama: klip 360p ke 480p (macOS 26+)
   rakit    EP [-o x.mp4] [--pratinjau]   hasil.mp4; versi lama disimpan sebagai hasil-vN.mp4
 """
-import argparse, os, sys
+import argparse, os, subprocess, sys
+if os.name == "nt" and not sys.flags.utf8_mode:             # konsol dan berkas Windows bawaannya bukan UTF-8
+    sys.exit(subprocess.call([sys.executable, "-X", "utf8", *sys.argv]))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import umum
@@ -47,7 +49,11 @@ def rakit(ep, keluar=None):
         i, dasar = 1, os.path.splitext(keluar)[0]
         while os.path.exists(f"{dasar}-v{i}.mp4"):
             i += 1
-        lama = f"{dasar}-v{i}.mp4"; os.rename(keluar, lama)
+        lama = f"{dasar}-v{i}.mp4"
+        try:
+            os.rename(keluar, lama)
+        except PermissionError:
+            sys.exit(f"{keluar} sedang dibuka program lain. Tutup pemutar videonya, lalu jalankan lagi.")
     try:
         mode.rakit(ep, keluar, a.pratinjau) if ep["_mode"] == "dokumenter" else mode.rakit(ep, keluar)
     except BaseException:
@@ -67,7 +73,7 @@ def beres(ep):
     bisu = [s for s in ep.get("shot", []) if s.get("suara") and (s.get("teks") or s.get("narasi")) and not umum.punya(ep, s, "suara")]
     if bisu and (ep["_mode"] == "dokumenter" or ep.get("suara") == "tts"):
         if not wav:
-            sys.exit("Belum ada rekaman .wav baru di ~/Downloads.")
+            sys.exit(f"Belum ada rekaman .wav baru di {umum.folder_unduhan()}.")
         if ep["_mode"] == "dokumenter":
             mode.belah(ep, wav[-1], False); mode.pas(umum.muat(a.ep))
         else:
@@ -78,7 +84,7 @@ def beres(ep):
         umum.halaman(umum.muat(a.ep), a.proyek, a.buka); return
     if any(umum.belum(ep, u) for u in umum.unit(ep)):
         if not mp4:
-            sys.exit("Belum ada klip baru di ~/Downloads sejak halaman dibuat.")
+            sys.exit(f"Belum ada klip baru di {umum.folder_unduhan()} sejak halaman dibuat.")
         umum.ambil(ep, mp4, a.timpa); ep = umum.muat(a.ep)
     umum.lihat(ep, "klip", [])
     if any(umum.belum(ep, u) for u in umum.unit(ep)):

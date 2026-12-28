@@ -20,6 +20,10 @@ Pemakaian: ./install.sh [pilihan]
 B
 }
 
+case "$(uname)" in
+  MINGW*|MSYS*|CYGWIN*) echo "Di Windows pakai pemasang ini: powershell -ExecutionPolicy Bypass -File install.ps1"; exit 1 ;;
+esac
+
 while [ $# -gt 0 ]; do
   case "$1" in
     --salin) CARA="salin" ;;
@@ -44,8 +48,8 @@ periksa() {
   ada curl "bawaan macOS"
   if [ "$(uname)" = "Darwin" ]; then
     ada osascript "bawaan macOS"
-  else
-    echo "  CATATAN bukan macOS: mode dokumenter dan komedi tidak bisa menggambar teksnya."
+  elif ! fc-list 2>/dev/null | grep -qiE 'Liberation|DejaVu'; then
+    echo "  CATATAN huruf Liberation Sans atau DejaVu Sans tidak ditemukan; pasang salah satunya untuk teks di layar."
   fi
   return $kurang
 }

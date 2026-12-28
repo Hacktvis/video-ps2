@@ -2,6 +2,9 @@
 
 [← README](../README.md) · Pastikan [prasyarat](prasyarat.md) sudah ada.
 
+> [!TIP]
+> Memakai Windows? Ikuti [panduan Windows](windows.md). Halaman ini memakai perintah macOS dan Linux.
+
 ## Pilih satu cara
 
 | Cara | Cocok bila | Pembaruan |
@@ -52,6 +55,12 @@ Berkas `video-ps2.skill` di halaman Releases adalah arsip zip dari folder skill 
 
 ```bash
 unzip video-ps2.skill -d ~/.claude/skills
+```
+
+Di PowerShell:
+
+```powershell
+tar -xf video-ps2.skill -C "$HOME\.claude\skills"
 ```
 
 ## Memastikan terpasang

@@ -6,7 +6,7 @@
 
 [![Tests](https://github.com/Hacktvis/video-ps2/actions/workflows/uji.yml/badge.svg)](https://github.com/Hacktvis/video-ps2/actions/workflows/uji.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey.svg)
+![Platform: macOS, Windows, Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey.svg)
 
 [Bahasa Indonesia](README.md) · English
 
@@ -85,15 +85,15 @@ Claude cannot hear, so judging the sound is always up to you.
 
 | Need | For | How to get it |
 |---|---|---|
-| **macOS** | drawing the text in documentary and comedy | tested on macOS 27, Apple Silicon |
+| **macOS, Windows 10/11 or Linux** | running the tools | in daily use on macOS; Windows and Linux through automated tests |
 | **Claude Code** | running the skill | [installation guide](https://code.claude.com/docs) |
-| **ffmpeg** with libx264 | assembling video | `brew install ffmpeg` |
-| **uv** | running the Python tools; Python and numpy are handled for you | `brew install uv` |
+| **ffmpeg** with libx264 | assembling video | macOS: `brew install ffmpeg` · Windows: `winget install Gyan.FFmpeg` |
+| **uv** | running the Python tools; Python and its libraries are handled for you | macOS: `brew install uv` · Windows: `winget install astral-sh.uv` |
 | **Figma account and connector** | creating images; uses Figma AI credits | `claude mcp add --transport http figma https://mcp.figma.com/mcp`, then `/mcp` |
 | **Google Flow account** | creating clips; uses Flow credits | [flow.google.com](https://flow.google.com) |
 | **Google AI Studio account** | the narrator's voice (documentary) | [aistudio.google.com](https://aistudio.google.com) |
 
-Allow about 140-230 MB of disk space per finished video. Your browser should download to `~/Downloads`.
+Allow about 140-230 MB of disk space per finished video. Your browser should download to your Downloads folder.
 
 Check the programs from the repository folder:
 
@@ -101,9 +101,11 @@ Check the programs from the repository folder:
 ./install.sh --periksa
 ```
 
+On Windows: `powershell -ExecutionPolicy Bypass -File install.ps1 -Periksa`.
+
 `ada` means present; `KURANG` means missing.
 
-Intel Macs, Linux and Windows have not been tested by hand. City mode uses no macOS functions, and the automated tests run it on Linux.
+Every change is tested automatically on Windows and Linux with synthetic images, clips and audio, all the way to a finished video in all three modes. The full workflow with Figma and Flow has so far only been run on macOS. Intel Macs have not been tested.
 
 ## Installation
 
@@ -113,18 +115,30 @@ Intel Macs, Linux and Windows have not been tested by hand. City mode uses no ma
 git clone https://github.com/Hacktvis/video-ps2.git
 ```
 
+On macOS and Linux:
+
 ```bash
 cd video-ps2 && ./install.sh
 ```
 
+On Windows, in a normal PowerShell window without admin rights:
+
+```powershell
+cd video-ps2
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
 This links the skill into `~/.claude/skills`. The installer never overwrites an existing skill. Start a new Claude Code session afterwards.
 
-| Command | Result |
-|---|---|
-| `./install.sh --proyek FOLDER` | installs for a single project |
-| `./install.sh --salin` | copies instead of linking |
-| `./install.sh --hapus` | removes the link it made |
-| `git pull` | updates a linked installation |
+| macOS, Linux | Windows | Result |
+|---|---|---|
+| `./install.sh --proyek FOLDER` | `install.ps1 -Proyek FOLDER` | installs for a single project |
+| `./install.sh --salin` | `install.ps1 -Salin` | copies instead of linking |
+| `./install.sh --hapus` | `install.ps1 -Hapus` | removes the link it made |
+| `git pull` | `git pull` | updates a linked installation |
 
 **Option 2, as a plugin.** Inside Claude Code:
 
@@ -220,7 +234,7 @@ Claude normally runs these for you.
 ## Limitations
 
 - **Not fully automatic.** You submit the clips. When tried, Flow rejected submissions from a browser controlled by Claude with an "unusual activity" message, and this skill does not try to get around that.
-- **macOS only** for documentary and comedy.
+- **On-screen fonts differ slightly** outside macOS: Windows uses Bahnschrift instead of DIN Condensed. Size and position are matched.
 - **The new comedy format** has been tested in Flow with one character, not yet with a full two-character episode.
 - **Figma takes text only**, so faces are similar between images, not identical.
 - **Word timing** on screen is an estimate anchored to pauses in the recording, not speech recognition.
@@ -230,6 +244,7 @@ Claude normally runs these for you.
 
 | Problem | Fix |
 |---|---|
+| `running scripts is disabled` on Windows | use the full command with `-ExecutionPolicy Bypass` |
 | `/video-ps2` does not appear | start a new session; check that `~/.claude/skills/video-ps2/SKILL.md` exists |
 | Flow says "unusual activity" | submit from your own browser |
 | `Belum ada rekaman .wav baru` | no new WAV was found in Downloads; pass the file: `beres EP recording.wav` |
@@ -241,7 +256,7 @@ More in [docs/mengatasi-masalah.md](docs/mengatasi-masalah.md) (Indonesian).
 
 ## Documentation
 
-All in Indonesian: [requirements](docs/prasyarat.md) · [installation](docs/pemasangan.md) · [tutorial](docs/tutorial.md) · [modes](docs/mode.md) · [commands](docs/perintah.md) · [episode schema](docs/skema.md) · [cost](docs/biaya.md) · [troubleshooting](docs/mengatasi-masalah.md) · [how it works](docs/cara-kerja.md) · [ethics and copyright](docs/etika-hak-cipta.md) · [managing the repository](docs/mengelola-repositori.md)
+All in Indonesian: [requirements](docs/prasyarat.md) · [installation](docs/pemasangan.md) · [Windows](docs/windows.md) · [tutorial](docs/tutorial.md) · [modes](docs/mode.md) · [commands](docs/perintah.md) · [episode schema](docs/skema.md) · [cost](docs/biaya.md) · [troubleshooting](docs/mengatasi-masalah.md) · [how it works](docs/cara-kerja.md) · [ethics and copyright](docs/etika-hak-cipta.md) · [managing the repository](docs/mengelola-repositori.md)
 
 ## Contributing
 

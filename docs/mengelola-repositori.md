@@ -79,4 +79,4 @@ Di **Settings → Rules → Rulesets**, buat aturan untuk `main` yang mewajibkan
 
 ## Ujian otomatis
 
-`.github/workflows/uji.yml` berjalan di Linux pada setiap push ke `main` dan pull request. Ujian macOS, yang mencakup perakitan dokumenter dan komedi, dijalankan manual dari tab **Actions**, karena menit macOS menghabiskan jatah lebih banyak di repositori privat.
+`.github/workflows/uji.yml` berjalan di Windows dan Linux pada setiap push ke `main` dan pull request. Ujian macOS dijalankan manual dari tab **Actions**, karena menit macOS menghabiskan jatah lebih banyak di repositori privat.

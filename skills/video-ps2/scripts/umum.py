@@ -183,10 +183,37 @@ def unduh(ep, pasangan):
     lihat(ep, "gambar", [])
 
 
+def folder_unduhan():
+    """~/Downloads; di Windows foldernya bisa dipindahkan, dan alamatnya tercatat di registri."""
+    if os.name == "nt":
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Explorer\User Shell Folders") as k:
+                return os.path.expandvars(winreg.QueryValueEx(k, "{374DE290-123F-4565-9164-39C4925E467B}")[0])
+        except OSError:
+            pass
+    return os.path.join(os.path.expanduser("~"), "Downloads")
+
+
+def tampilkan(halaman_, gambar_):
+    """Buka halaman di browser, dan folder gambarnya untuk diseret ke Flow."""
+    if os.name == "nt":
+        os.startfile(halaman_)
+        if gambar_:
+            subprocess.run(f'explorer /select,"{os.path.normpath(gambar_[0])}"')
+    elif sys.platform == "darwin":
+        subprocess.run(["open", halaman_])
+        if gambar_:
+            subprocess.run(["open", "-R", gambar_[0]])
+    elif shutil.which("xdg-open"):
+        for x in [halaman_] + ([os.path.dirname(gambar_[0])] if gambar_ else []):
+            subprocess.run(["xdg-open", x])
+
+
 def unduhan_baru(ep, akhiran):
-    """Berkas di ~/Downloads yang lebih baru daripada halaman salin."""
+    """Berkas di folder unduhan yang lebih baru daripada halaman salin."""
     h = os.path.join(ep["_dir"], "unggah", "salin.html"); sejak = os.path.getmtime(h) if os.path.exists(h) else 0
-    f = glob.glob(os.path.join(os.path.expanduser("~/Downloads"), "*" + akhiran))
+    f = glob.glob(os.path.join(glob.escape(folder_unduhan()), "*" + akhiran))
     return sorted((x for x in f if os.path.getmtime(x) > sejak), key=os.path.getmtime)
 
 
@@ -220,11 +247,9 @@ def halaman(ep, url, buka=False):
     for a, b in (("__JUDUL__", html.escape(ep["judul"])), ("__URL__", html.escape(url, quote=True)), ("__RES__", ep["resolusi"]), ("__KARTU__", kartu)):
         t = t.replace(a, b)
     open(os.path.join(u, "salin.html"), "w", encoding="utf-8").write(t)
-    print(f"Jadi: {u}/salin.html, {kartu.count('<article>')} kartu, {total} kredit Flow")
+    print(f"Jadi: {os.path.join(u, 'salin.html')}, {kartu.count('<article>')} kartu, {total} kredit Flow")
     if buka:
-        subprocess.run(["open", os.path.join(u, "salin.html")]); g = sorted(glob.glob(os.path.join(u, "*.png")))
-        if g:
-            subprocess.run(["open", "-R", g[0]])
+        tampilkan(os.path.join(u, "salin.html"), sorted(glob.glob(os.path.join(u, "*.png"))))
 
 
 def rasio(f):

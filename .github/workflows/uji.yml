@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       macos:
-        description: "Jalankan juga di macOS (dokumenter dan komedi sampai jadi)"
+        description: "Jalankan juga di macOS"
         type: boolean
         default: true
 
@@ -28,10 +28,62 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-      - run: python -m pip install --quiet numpy
-      - run: python tes/uji.py
-      - run: bash -n install.sh
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu-core
+      - run: python -m pip install --quiet uv
+      - run: ./install.sh
+      - run: uv run --no-project tes/uji.py
+
+  windows:
+    name: Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      UJI_SIMPAN: ${{ github.workspace }}\contoh-teks
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Pasang ffmpeg dan uv
+        run: |
+          choco install ffmpeg -y --no-progress | Select-Object -Last 3
+          python -m pip install --quiet uv
+      - name: Pemasang di Windows PowerShell 5.1
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $kait = Join-Path $env:USERPROFILE '.claude\skills\video-ps2'
+          function Harus($syarat, $pesan) { if (-not $syarat) { throw $pesan } else { Write-Host "ok: $pesan" } }
+          powershell -ExecutionPolicy Bypass -File install.ps1; Harus ($LASTEXITCODE -eq 0) 'memasang'
+          Harus (Test-Path "$kait\SKILL.md") 'skill terbaca lewat tautan'
+          powershell -ExecutionPolicy Bypass -File install.ps1; Harus ($LASTEXITCODE -eq 0) 'memasang dua kali aman'
+          uv run -q --no-project "$kait\scripts\ps2.py" cek contoh\dokumenter-jawa-suriname; Harus ($LASTEXITCODE -eq 0) 'alat berjalan dari folder skill'
+          powershell -ExecutionPolicy Bypass -File install.ps1 -Hapus; Harus ($LASTEXITCODE -eq 0) 'melepas'
+          Harus (-not (Test-Path $kait)) 'tautan hilang'
+          Harus (Test-Path 'skills\video-ps2\SKILL.md') 'isi repositori utuh'
+          New-Item -ItemType Directory $kait | Out-Null
+          powershell -ExecutionPolicy Bypass -File install.ps1; Harus ($LASTEXITCODE -eq 1) 'tidak menimpa folder lain'
+          powershell -ExecutionPolicy Bypass -File install.ps1 -Hapus; Harus ($LASTEXITCODE -eq 1 -and (Test-Path $kait)) 'tidak menghapus folder lain'
+          $spasi = New-Item -ItemType Directory (Join-Path $env:TEMP 'pro yek')
+          powershell -ExecutionPolicy Bypass -File install.ps1 -Salin -Proyek "$spasi"; Harus (Test-Path "$spasi\.claude\skills\video-ps2\SKILL.md") 'menyalin ke proyek berspasi'
+          exit 0
+      - name: Pemasang di PowerShell 7
+        shell: pwsh
+        run: |
+          $p = New-Item -ItemType Directory (Join-Path $env:TEMP 'proyek7')
+          ./install.ps1 -Proyek $p; if ($LASTEXITCODE) { exit 1 }
+          ./install.ps1 -Proyek $p -Hapus; if ($LASTEXITCODE) { exit 1 }
+      - name: Ujian
+        shell: powershell
+        run: |
+          uv run --no-project tes/uji.py
+          exit $LASTEXITCODE
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: contoh-teks-windows
+          path: contoh-teks
+          retention-days: 7
 
   macos:
     name: macOS
@@ -43,6 +95,6 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: brew install --quiet ffmpeg
-      - run: python -m pip install --quiet numpy
-      - run: python tes/uji.py
+      - run: brew install --quiet ffmpeg uv
+      - run: ./install.sh
+      - run: uv run --no-project tes/uji.py

@@ -138,9 +138,6 @@ Pemasang memeriksa prasyarat dan tidak pernah menimpa skill yang sudah ada. Buka
 
 Cara lain (satu proyek saja, salinan tanpa tautan, berkas `.skill`), memperbarui, dan melepas: [docs/pemasangan.md](docs/pemasangan.md).
 
-> [!NOTE]
-> Selama repositori ini privat, kedua cara hanya berhasil untuk akun GitHub yang diberi akses.
-
 ## Mulai cepat
 
 1. Buat folder kerja kosong dan buka Claude Code di sana.

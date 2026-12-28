@@ -8,7 +8,7 @@
 |---|---|
 | Nama pendek yang mudah diingat | `video-ps2`, sama dengan nama skill |
 | Deskripsi | terisi, ditambah topik untuk pencarian |
-| Visibilitas | privat saat dibuat |
+| Visibilitas | publik sejak 28 Desember 2026; dibuat privat supaya bisa diperiksa dulu |
 | README | [README.md](../README.md) dan [README.en.md](../README.en.md) |
 | Commit pertama dengan pesan yang jelas | ya |
 | Langkah lanjut: mengamankan repositori | [SECURITY.md](../SECURITY.md) dan bagian di bawah |
@@ -53,29 +53,23 @@ gh pr create --fill
    gh release create v1.1.0 video-ps2.skill --title "v1.1.0" --notes "Isi perubahan"
    ```
 
-## Membuka ke publik
+## Sebelum mengunggah sesuatu
 
-Periksa dulu, karena yang sudah publik bisa disalin orang walau kemudian ditutup lagi:
+Repositori ini publik. Apa pun yang didorong ke sini bisa langsung disalin orang, dan tetap tersisa di riwayat walaupun kemudian dihapus. Periksa dulu:
 
-- [ ] gambar dan naskah di `contoh/` dan `docs/gambar/` memang boleh dilihat dan dipakai orang (lisensinya MIT)
-- [ ] riwayat commit tidak memuat email atau data pribadi
-- [ ] tautan dan perintah di README masih benar
-
-Lalu di GitHub: **Settings → General → Danger Zone → Change visibility**, atau:
-
-```bash
-gh repo edit Hacktvis/video-ps2 --visibility public --accept-visibility-change-consequences
-```
+- [ ] gambar dan naskah baru memang boleh dilihat dan dipakai orang (lisensinya MIT)
+- [ ] tidak ada email, nama folder pribadi, atau kunci di berkas maupun pesan commit
+- [ ] tidak ada lagu, foto, atau karya orang lain
 
 ## Mengamankan
 
 Di **Settings → Advanced Security**:
 
-- nyalakan **Dependabot alerts**;
-- setelah publik, nyalakan **Secret scanning** dan **Push protection**;
-- nyalakan **Private vulnerability reporting**, jalur yang disebut di `SECURITY.md`.
+- **Secret scanning** dan **Push protection** menahan kunci yang tidak sengaja ikut terunggah;
+- **Private vulnerability reporting** adalah jalur yang disebut di `SECURITY.md`;
+- **Dependabot alerts** memberi tahu bila ada komponen yang bermasalah.
 
-Di **Settings → Rules → Rulesets**, buat aturan untuk `main` yang mewajibkan pull request dan lolos **Uji**. Ketersediaannya untuk repositori privat tergantung paket GitHub Anda.
+Di **Settings → Rules → Rulesets**, buat aturan untuk `main` yang mewajibkan pull request dan lolos **Uji**.
 
 ## Ujian otomatis
 

@@ -86,15 +86,3 @@ Mulai sesi baru sesudahnya. Baca [CHANGELOG.md](../CHANGELOG.md) untuk perubahan
 ```
 
 Perintah itu hanya melepas tautan yang dibuat pemasang ini. Salinan (cara 4) dihapus sendiri dari `~/.claude/skills/`. Folder `episode/` Anda tidak pernah disentuh.
-
-## Repositori privat
-
-Akun GitHub yang memasang harus punya akses. Cara termudah adalah [GitHub CLI](https://cli.github.com):
-
-```bash
-gh auth login
-```
-
-```bash
-gh repo clone Hacktvis/video-ps2
-```

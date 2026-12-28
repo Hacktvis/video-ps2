@@ -147,8 +147,6 @@ This links the skill into `~/.claude/skills`. The installer never overwrites an 
 /plugin install video-ps2@video-ps2
 ```
 
-While this repository is private, both options only work for GitHub accounts that have been given access.
-
 ## Quick start
 
 1. Create an empty working folder and open Claude Code in it.
